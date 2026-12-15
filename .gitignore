@@ -44,3 +44,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# temporary clone for remote merge analysis
+/_temp_johar_repo/
+
+# M0 safety backups (never committed)
+/.merge-backup/
