@@ -1,36 +1,62 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# JOHAR — Unified Monorepo
 
-## Getting Started
+Global Gold & Jewelry Digital Infrastructure Platform + **JOHAR Expo 2027** public site.
 
-First, run the development server:
+This repository is the result of merging the local `global-trade-expo` Next.js application with
+the remote [`oussfill/johar-platform`](https://github.com/oussfill/johar-platform) monorepo.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Structure
+
+```
+apps/
+  web/        Next.js 16 (React 19, Tailwind CSS 4) — public expo site + platform console
+  api/        NestJS 10 + TypeORM + PostgreSQL — unified REST API (/api/v1)
+packages/
+  shared/     Shared TypeScript types and domain services
+  ui/         Unified design tokens and UI primitives (M2)
+infra/        Local development infrastructure (PostgreSQL, Redis)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Requirements
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- Node.js >= 20
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Setup
 
-## Learn More
+```bash
+npm install
+# Postgres + Redis for the API
+docker compose -f infra/docker-compose.yml up -d
+```
 
-To learn more about Next.js, take a look at the following resources:
+Environment files (see `.env.example` in each app):
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `apps/web/.env` — Next.js public + temporary SQLite variables
+- `apps/api/.env` — API secret, PostgreSQL connection, providers
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Commands
 
-## Deploy on Vercel
+| Command | Description |
+|---|---|
+| `npm run dev:web` | Start Next.js on http://localhost:3000 |
+| `npm run dev:api` | Start NestJS API on http://localhost:4000 (Swagger at `/docs`) |
+| `npm run dev` | Run every workspace dev task with Turborepo |
+| `npm run build` | Build all workspaces |
+| `npm run typecheck` | TypeScript check all workspaces |
+| `npm run lint` | Lint all workspaces |
+| `npm test` | Run workspace tests |
+| `npm run db:migrate` | Run API database migrations |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+> Ports: **web 3000 · API 4000 · PostgreSQL 5432 · Redis 6379**.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Migration status
+
+Executed milestone by milestone (see `docs/` once planning docs are added):
+
+- [x] M0 — branch, backups, baseline checks
+- [x] M1 — monorepo structure & dependencies
+- [ ] M2 — design tokens & unified i18n
+- [ ] M3 — PostgreSQL + unified API (remove Prisma/SQLite)
+- [ ] M4 — migrate admin console into `/platform`
+- [ ] M5 — public site integration & branding
+- [ ] M6 — cleanup, testing, docs

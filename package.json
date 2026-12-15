@@ -1,30 +1,31 @@
 {
-  "name": "global-trade-expo",
+  "name": "johar-monorepo",
   "version": "0.1.0",
   "private": true,
+  "packageManager": "npm@10.9.2",
+  "description": "JOHAR — Global Gold & Jewelry Digital Infrastructure Platform & Expo",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
-  },
-  "dependencies": {
-    "@prisma/client": "^6.19.3",
-    "lucide-react": "^1.91.0",
-    "next": "16.5.1",
-    "prisma": "^6.19.3",
-    "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "dev": "turbo run dev",
+    "dev:web": "npm run dev --workspace=@johar/web",
+    "dev:api": "npm run dev --workspace=@johar/api",
+    "build": "turbo run build",
+    "build:web": "npm run build --workspace=@johar/web",
+    "build:api": "npm run build --workspace=@johar/api",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "db:migrate": "npm run migration:run --workspace=@johar/api",
+    "db:seed": "npm run seed --workspace=@johar/api"
   },
   "devDependencies": {
-    "@tailwindcss/turbopack": "4.3.3",
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "eslint": "^10",
-    "eslint-config-next": "16.5.1",
-    "tailwindcss": "4.3.3",
-    "tsx": "^4.23.16",
-    "typescript": "^5"
+    "turbo": "^2.0.0",
+    "typescript": "^5.5.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
   }
 }
