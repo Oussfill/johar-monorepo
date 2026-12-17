@@ -24,6 +24,7 @@ import { ErpModule } from "./modules/erp/erp.module";
 import { HrModule } from "./modules/hr/hr.module";
 import { CustodyModule } from "./modules/custody/custody.module";
 import { ContentModule } from "./modules/content/content.module";
+import { ExpoModule } from "./modules/expo/expo.module";
 import { TrustModule } from "./modules/trust/trust.module";
 import { StatsModule } from "./modules/stats/stats.module";
 import { ControlCenterModule } from "./modules/control-center/control-center.module";
@@ -85,6 +86,7 @@ import { RbacGuard } from "./common/guards/rbac.guard";
     HrModule,
     CustodyModule,
     ContentModule,
+    ExpoModule,
     TrustModule,
     StatsModule,
     ControlCenterModule,

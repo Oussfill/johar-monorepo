@@ -31,8 +31,8 @@ docker compose -f infra/docker-compose.yml up -d
 
 Environment files (see `.env.example` in each app):
 
-- `apps/web/.env` — Next.js public + temporary SQLite variables
-- `apps/api/.env` — API secret, PostgreSQL connection, providers
+- `apps/web/.env` — Next.js public site URL and API base URL
+- `apps/api/.env` — API admin secret, PostgreSQL connection, providers
 
 ## Commands
 
@@ -56,7 +56,7 @@ Executed milestone by milestone (see `docs/` once planning docs are added):
 - [x] M0 — branch, backups, baseline checks
 - [x] M1 — monorepo structure & dependencies
 - [x] M2 — design tokens & unified i18n
-- [ ] M3 — PostgreSQL + unified API (remove Prisma/SQLite)
+- [x] M3 — PostgreSQL + unified API (remove Prisma/SQLite)
 - [ ] M4 — migrate admin console into `/platform`
 - [ ] M5 — public site integration & branding
 - [ ] M6 — cleanup, testing, docs

@@ -49,6 +49,9 @@ export class NewsletterSubscriber {
   @Column({ unique: true })
   email: string;
 
+  @Column({ default: "BUYER" })
+  role: string;
+
   @Column({ nullable: true })
   source: string;
 

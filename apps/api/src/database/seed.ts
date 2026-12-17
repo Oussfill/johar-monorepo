@@ -1,14 +1,14 @@
 import { DataSource } from "typeorm";
 import * as bcrypt from "bcrypt";
-import { Role } from "../modules/rbac/role.entity";
-import { Permission } from "../modules/rbac/permission.entity";
-import { UserRole } from "../modules/rbac/user-role.entity";
+import { config } from "dotenv";
 
+config();
+
+// Raw SQL keeps this script runnable via tsx (no decorator metadata needed).
 const dataSource = new DataSource({
   type: "postgres",
   url: process.env.DATABASE_URL || "postgresql://johar:johar_secret@localhost:5432/johar_db",
-  entities: [Role, Permission, UserRole],
-  synchronize: true,
+  synchronize: false,
 });
 
 async function seed() {
@@ -174,7 +174,131 @@ async function seed() {
     );
   }
 
-  console.log("Seed complete");
+  const sampleRegistrations = [
+    {
+      type: "VISITOR",
+      edition: "AUTUMN_2027",
+      fullName: "Elena Vance",
+      email: "e.vance@nordicprecision.example",
+      phone: "+46 8 555 0142",
+      companyName: "Nordic Precision Components AB",
+      country: "Sweden",
+      sector: "Precision Components",
+      boothSize: null,
+      status: "CONFIRMED",
+    },
+    {
+      type: "EXHIBITOR",
+      edition: "AUTUMN_2027",
+      fullName: "Marcus Thorne",
+      email: "m.thorne@kinetixautomation.example",
+      phone: "+49 30 555 0198",
+      companyName: "Kinetix Robotics GmbH",
+      country: "Germany",
+      sector: "Industrial Automation",
+      boothSize: "36 m² Corner Island",
+      status: "CONFIRMED",
+    },
+    {
+      type: "VISITOR",
+      edition: "SPRING_2027",
+      fullName: "Kenji Takahashi",
+      email: "k.takahashi@pacificfreight.example",
+      phone: "+81 3 5550 1833",
+      companyName: "Pacific Freight Systems",
+      country: "Japan",
+      sector: "Supply Chain & Logistics",
+      boothSize: null,
+      status: "PENDING",
+    },
+    {
+      type: "EXHIBITOR",
+      edition: "SPRING_2027",
+      fullName: "Clara Moreau",
+      email: "c.moreau@veridianenergy.example",
+      phone: "+33 1 55 50 42 10",
+      companyName: "Veridian Microgrids SAS",
+      country: "France",
+      sector: "Clean Energy Systems",
+      boothSize: "18 m² Turnkey Shell",
+      status: "CONFIRMED",
+    },
+    {
+      type: "VISITOR",
+      edition: "AUTUMN_2027",
+      fullName: "David Al-Mansoor",
+      email: "d.almansoor@meridianholdings.example",
+      phone: "+971 4 555 0175",
+      companyName: "Meridian Industrial Procurement",
+      country: "United Arab Emirates",
+      sector: "Smart Manufacturing",
+      boothSize: null,
+      status: "PENDING",
+    },
+  ];
+
+  for (const reg of sampleRegistrations) {
+    await queryRunner.query(
+      `INSERT INTO expo_registrations
+         (type, edition, "fullName", email, phone, "companyName", country, sector, "boothSize", status)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
+       ON CONFLICT (email, edition) DO UPDATE SET
+         type = EXCLUDED.type,
+         "fullName" = EXCLUDED."fullName",
+         phone = EXCLUDED.phone,
+         "companyName" = EXCLUDED."companyName",
+         country = EXCLUDED.country,
+         sector = EXCLUDED.sector,
+         "boothSize" = EXCLUDED."boothSize",
+         status = EXCLUDED.status`,
+      [
+        reg.type,
+        reg.edition,
+        reg.fullName,
+        reg.email,
+        reg.phone,
+        reg.companyName,
+        reg.country,
+        reg.sector,
+        reg.boothSize,
+        reg.status,
+      ]
+    );
+  }
+
+  const sampleSubscribers = [
+    { email: "procurement@nordicprecision.example", role: "BUYER" },
+    { email: "events@kinetixautomation.example", role: "EXHIBITOR" },
+    { email: "editorial@industrychronicle.example", role: "MEDIA" },
+  ];
+
+  for (const sub of sampleSubscribers) {
+    await queryRunner.query(
+      `INSERT INTO newsletter_subscribers (email, role, status)
+       VALUES ($1, $2, 'ACTIVE')
+       ON CONFLICT (email) DO UPDATE SET
+         role = EXCLUDED.role,
+         status = 'ACTIVE',
+         "updatedAt" = NOW()`,
+      [sub.email, sub.role]
+    );
+  }
+
+  await queryRunner.query(
+    `INSERT INTO expo_inquiries (name, email, subject, message)
+     SELECT $1::varchar, $2::varchar, $3::varchar, $4::text
+     WHERE NOT EXISTS (
+       SELECT 1 FROM expo_inquiries WHERE email = $2::varchar AND subject = $3::varchar
+     )`,
+    [
+      "Alex Mercer",
+      "alex@meridianholdings.example",
+      "Exhibitor stand availability",
+      "I would like to book a corner island stand for Autumn 2027.",
+    ]
+  );
+
+  console.log("Seed complete (including 5 expo registrations, 3 subscribers, 1 inquiry)");
   await dataSource.destroy();
 }
 

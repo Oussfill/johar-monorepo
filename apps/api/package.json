@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "tsx watch src/main.ts",
+    "dev": "node --watch -r ts-node/register src/main.ts",
     "build": "tsc",
     "typecheck": "tsc --noEmit",
     "start": "node dist/main.js",
@@ -58,6 +58,7 @@
     "jest": "^30.5.1",
     "supertest": "^7.2.2",
     "ts-jest": "^29.4.12",
+    "ts-node": "^10.9.2",
     "tsx": "^4.19.0",
     "typescript": "^5.5.0",
     "typescript-eslint": "^8.70.0"
