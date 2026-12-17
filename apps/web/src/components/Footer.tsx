@@ -19,12 +19,12 @@ export function Footer() {
   const { t } = useLanguage();
 
   return (
-    <footer id="footer" className="bg-[#0e0e0e] text-neutral-300 mt-auto">
+    <footer id="footer" className="bg-surface-dark-base text-ink-300 mt-auto">
       {/* Pre-Footer Support Bar */}
-      <div className="bg-[#181818] border-t border-white/10">
+      <div className="bg-ink-800 border-t border-white/10">
         <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-[#C4975B]">
+            <p className="text-xs font-bold uppercase tracking-wider text-brand-gold">
               {t.footer.conciergeKicker}
             </p>
             <p className="text-sm text-white mt-0.5">
@@ -35,24 +35,24 @@ export function Footer() {
             <a
               href="tel:+15550192834"
               dir="ltr"
-              className="inline-flex items-center gap-2 text-neutral-200 hover:text-[#C4975B] transition-colors"
+              className="inline-flex items-center gap-2 text-ink-200 hover:text-brand-gold transition-colors"
             >
-              <Phone className="h-4 w-4 text-[#C4975B]" />
+              <Phone className="h-4 w-4 text-brand-gold" />
               <span>+1 (555) 019-2834</span>
             </a>
             <a
               href="mailto:desk@jawharexpo.example"
               dir="ltr"
-              className="inline-flex items-center gap-2 text-neutral-200 hover:text-[#C4975B] transition-colors"
+              className="inline-flex items-center gap-2 text-ink-200 hover:text-brand-gold transition-colors"
             >
-              <Mail className="h-4 w-4 text-[#C4975B]" />
+              <Mail className="h-4 w-4 text-brand-gold" />
               <span>desk@jawharexpo.example</span>
             </a>
             <a
               href="#newsletter"
-              className="inline-flex items-center gap-2 text-neutral-200 hover:text-[#C4975B] transition-colors"
+              className="inline-flex items-center gap-2 text-ink-200 hover:text-brand-gold transition-colors"
             >
-              <MessageSquare className="h-4 w-4 text-[#C4975B]" />
+              <MessageSquare className="h-4 w-4 text-brand-gold" />
               <span>{t.footer.liveDesk}</span>
             </a>
           </div>
@@ -65,11 +65,11 @@ export function Footer() {
           {/* Brand & Organizer Column */}
           <div className="lg:col-span-4 space-y-5">
             <BrandLogo dark />
-            <p className="text-xs sm:text-sm text-neutral-400 leading-relaxed max-w-sm">
+            <p className="text-xs sm:text-sm text-ink-300 leading-relaxed max-w-sm">
               {t.footer.description}
             </p>
             <div className="pt-2">
-              <p className="text-[10px] font-semibold uppercase tracking-wider text-neutral-500 mb-2">
+              <p className="text-[10px] font-semibold uppercase tracking-wider text-ink-400 mb-2">
                 {t.footer.organizedBy}
               </p>
               <OrganizerLogo />
@@ -85,7 +85,7 @@ export function Footer() {
                   key={label}
                   href="#hero"
                   aria-label={label}
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 text-neutral-300 hover:border-[#C4975B] hover:bg-[#C4975B] hover:text-white transition-colors"
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 text-ink-300 hover:border-brand-gold hover:bg-brand-gold hover:text-white transition-colors"
                 >
                   <Icon className="h-4 w-4" />
                 </a>
@@ -97,7 +97,7 @@ export function Footer() {
           <div className="lg:col-span-8 grid grid-cols-2 sm:grid-cols-3 gap-8">
             {t.footer.columns.map((col) => (
               <div key={col.title}>
-                <h3 className="text-xs font-bold uppercase tracking-wider text-[#C4975B] mb-4">
+                <h3 className="text-xs font-bold uppercase tracking-wider text-brand-gold mb-4">
                   {col.title}
                 </h3>
                 <ul className="space-y-2.5">
@@ -105,7 +105,7 @@ export function Footer() {
                     <li key={link.label}>
                       <a
                         href={link.href}
-                        className="text-sm text-neutral-300 hover:text-white hover:underline underline-offset-4 transition-colors"
+                        className="text-sm text-ink-300 hover:text-white hover:underline underline-offset-4 transition-colors"
                       >
                         {link.label}
                       </a>
@@ -119,29 +119,29 @@ export function Footer() {
       </div>
 
       {/* Bottom Legal Bar */}
-      <div className="border-t border-white/10 bg-[#080808]">
-        <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500">
+      <div className="border-t border-white/10 bg-surface-dark-deeper">
+        <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ink-400">
           <p>{t.footer.copyright}</p>
           <div className="flex flex-wrap items-center gap-5">
-            <a href="#footer" className="hover:text-neutral-300">
+            <a href="#footer" className="hover:text-ink-300">
               {t.footer.privacy}
             </a>
-            <a href="#footer" className="hover:text-neutral-300">
+            <a href="#footer" className="hover:text-ink-300">
               {t.footer.terms}
             </a>
-            <a href="#footer" className="hover:text-neutral-300">
+            <a href="#footer" className="hover:text-ink-300">
               {t.footer.accessibility}
             </a>
-            <a href="#footer" className="hover:text-neutral-300">
+            <a href="#footer" className="hover:text-ink-300">
               {t.footer.conduct}
             </a>
-            <Link href="/admin" className="hover:text-[#C4975B] text-neutral-400">
+            <Link href="/admin" className="hover:text-brand-gold text-ink-300">
               {t.footer.adminPortal}
             </Link>
             <a
               href="#hero"
               aria-label={t.footer.top}
-              className="inline-flex items-center gap-1 rounded-full border border-white/15 px-3 py-1 text-neutral-300 hover:border-[#C4975B] hover:text-[#C4975B] transition-colors"
+              className="inline-flex items-center gap-1 rounded-full border border-white/15 px-3 py-1 text-ink-300 hover:border-brand-gold hover:text-brand-gold transition-colors"
             >
               <span>{t.footer.top}</span>
               <ArrowUp className="h-3 w-3" />

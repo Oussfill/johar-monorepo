@@ -27,7 +27,7 @@ export default function HomePage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#232323]">
+    <div className="min-h-screen flex flex-col bg-white text-ink-900">
       <Navbar onOpenModal={handleOpenModal} />
 
       <main className="flex-1">

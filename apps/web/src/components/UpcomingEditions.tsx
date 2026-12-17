@@ -16,13 +16,13 @@ export function UpcomingEditions({ onOpenModal }: UpcomingEditionsProps) {
     <section id="editions" className="py-16 lg:py-24 bg-white">
       <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl mb-12">
-          <p className="text-xs font-bold uppercase tracking-wider text-[#C4975B]">
+          <p className="text-xs font-bold uppercase tracking-wider text-brand-gold">
             {t.editions.kicker}
           </p>
-          <h2 className="text-3xl sm:text-4xl font-bold text-[#232323] mt-2">
+          <h2 className="text-3xl sm:text-4xl font-bold text-ink-900 mt-2">
             {t.editions.title}
           </h2>
-          <p className="mt-3 text-neutral-600 text-base">
+          <p className="mt-3 text-ink-400 text-base">
             {t.editions.subtitle}
           </p>
         </div>
@@ -33,14 +33,14 @@ export function UpcomingEditions({ onOpenModal }: UpcomingEditionsProps) {
             return (
               <article
                 key={edition.id}
-                className="group flex flex-col rounded-3xl border border-neutral-200 bg-white overflow-hidden shadow-xs hover:shadow-xl transition-shadow duration-300"
+                className="group flex flex-col rounded-3xl border border-ink-200 bg-white overflow-hidden shadow-xs hover:shadow-xl transition-shadow duration-300"
               >
                 {/* CSS Gradient + Geometric Placeholder Banner */}
                 <div
                   className={`relative h-52 p-7 flex flex-col justify-between overflow-hidden ${
                     isGold
-                      ? "bg-gradient-to-br from-[#232323] via-[#3a2f22] to-[#C4975B]"
-                      : "bg-gradient-to-br from-[#0f0f0f] via-[#232323] to-[#4d4d4d]"
+                      ? "bg-gradient-to-br from-ink-900 via-grad-warm to-brand-gold"
+                      : "bg-gradient-to-br from-surface-dark-ink via-ink-900 to-ink-500"
                   }`}
                 >
                   <div className="absolute inset-0 bg-expo-grid opacity-60" />
@@ -69,7 +69,7 @@ export function UpcomingEditions({ onOpenModal }: UpcomingEditionsProps) {
                   </svg>
 
                   <div className="relative z-10 flex items-center justify-between gap-2">
-                    <span className="text-xs font-semibold uppercase tracking-wider text-[#FAF6F0]">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-brand-tint">
                       {edition.season}
                     </span>
                     <span className="rounded-full bg-white/15 backdrop-blur-xs border border-white/25 px-3 py-1 text-[11px] font-semibold text-white">
@@ -81,13 +81,13 @@ export function UpcomingEditions({ onOpenModal }: UpcomingEditionsProps) {
                     <h3 className="text-2xl font-bold text-white">
                       {edition.title}
                     </h3>
-                    <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-neutral-200">
+                    <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-ink-200">
                       <span className="inline-flex items-center gap-1.5">
-                        <Calendar className="h-3.5 w-3.5 text-[#C4975B]" />
+                        <Calendar className="h-3.5 w-3.5 text-brand-gold" />
                         {edition.dates}
                       </span>
                       <span className="inline-flex items-center gap-1.5">
-                        <MapPin className="h-3.5 w-3.5 text-[#C4975B]" />
+                        <MapPin className="h-3.5 w-3.5 text-brand-gold" />
                         {edition.venue}
                       </span>
                     </div>
@@ -97,23 +97,23 @@ export function UpcomingEditions({ onOpenModal }: UpcomingEditionsProps) {
                 {/* Card Body */}
                 <div className="p-7 flex-1 flex flex-col justify-between">
                   <div>
-                    <p className="text-sm sm:text-base text-neutral-600 leading-relaxed">
+                    <p className="text-sm sm:text-base text-ink-400 leading-relaxed">
                       {edition.description}
                     </p>
                     <ul className="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                       {edition.highlights.map((item) => (
                         <li
                           key={item}
-                          className="flex items-center gap-2 rounded-xl bg-[#F9F9F9] px-3 py-2 text-xs font-medium text-[#232323]"
+                          className="flex items-center gap-2 rounded-xl bg-surface-muted px-3 py-2 text-xs font-medium text-ink-900"
                         >
-                          <Check className="h-3.5 w-3.5 text-[#C4975B] shrink-0" />
+                          <Check className="h-3.5 w-3.5 text-brand-gold shrink-0" />
                           <span>{item}</span>
                         </li>
                       ))}
                     </ul>
                   </div>
 
-                  <div className="mt-7 pt-5 border-t border-neutral-100 flex flex-wrap items-center justify-between gap-3">
+                  <div className="mt-7 pt-5 border-t border-ink-100 flex flex-wrap items-center justify-between gap-3">
                     <button
                       type="button"
                       onClick={() =>
@@ -124,8 +124,8 @@ export function UpcomingEditions({ onOpenModal }: UpcomingEditionsProps) {
                       }
                       className={`inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-sm font-semibold transition-colors cursor-pointer ${
                         isGold
-                          ? "bg-[#C4975B] text-white hover:bg-[#a67c44]"
-                          : "bg-[#232323] text-white hover:bg-[#C4975B]"
+                          ? "bg-brand-gold text-white hover:bg-brand-gold-dark"
+                          : "bg-ink-900 text-white hover:bg-brand-gold"
                       }`}
                     >
                       {edition.ctaLabel}
@@ -133,7 +133,7 @@ export function UpcomingEditions({ onOpenModal }: UpcomingEditionsProps) {
                     </button>
                     <a
                       href="#categories"
-                      className="text-xs font-semibold text-neutral-500 hover:text-[#C4975B] transition-colors"
+                      className="text-xs font-semibold text-ink-400 hover:text-brand-gold transition-colors"
                     >
                       {t.editions.viewHallAllocation}
                     </a>

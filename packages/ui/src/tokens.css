@@ -1,5 +1,213 @@
 /*
- * JOHAR Design Tokens — placeholder.
- * The unified token system (light expo site + dark platform console)
- * is implemented in milestone M2.
+ * =============================================================================
+ * JOHAR unified design tokens
+ * Public expo site: light editorial surfaces + bronze gold (#C4975B)
+ * Platform console: dark luxury surfaces + bright gold (#D4AF37)
+ * Imported by apps/web/src/app/globals.css and processed by Tailwind CSS v4.
+ * =============================================================================
  */
+
+:root {
+  /* Brand gold */
+  --brand-gold: #c4975b;
+  --brand-gold-dark: #a67c44;
+  --brand-gold-accent: #d4af37;
+  --brand-gold-accent-dark: #b8960c;
+  --brand-highlight: #e8d48b;
+  --brand-highlight-soft: #f3e5ab;
+  --brand-tint: #faf6f0;
+
+  /* Ink / neutral scale */
+  --ink-950: #0a0a0a;
+  --ink-900: #232323;
+  --ink-850: #121212;
+  --ink-800: #181818;
+  --ink-750: #1a1a1a;
+  --ink-700: #2a2a2a;
+  --ink-600: #333333;
+  --ink-500: #4d4d4d;
+  --ink-400: #666666;
+  --ink-300: #999999;
+  --ink-200: #e5e5e5;
+  --ink-100: #f9f9f9;
+  --ink-50: #f1f1f1;
+
+  /* Surfaces */
+  --surface-page: #ffffff;
+  --surface-muted: #f9f9f9;
+  --surface-tint: #faf6f0;
+  --surface-dark: #0a0a0a;
+  --surface-dark-card: #121212;
+  --surface-dark-elevated: #1a1a1a;
+  --surface-dark-soft: #1f1f1f;
+  --surface-dark-ink: #0f0f0f;
+  --surface-dark-top: #161616;
+  --surface-dark-hero: #111111;
+  --surface-dark-deep: #0d0d0d;
+  --surface-dark-base: #0e0e0e;
+  --surface-dark-deeper: #080808;
+  --surface-card: #ffffff;
+  --surface-card-hover: #faf6f0;
+
+  /* Semantic text / interaction */
+  --brand-gold-ink: #8a6234; /* Accessible bronze for small text on light surfaces (AA) */
+  --text-primary: var(--ink-900);
+  --text-secondary: var(--ink-600);
+  --text-muted: var(--ink-400);
+  --focus-ring: var(--brand-gold-accent);
+  --overlay: rgba(8, 8, 8, 0.8);
+
+  /* Gradient stops (used by editorial card backgrounds) */
+  --grad-warm: #3a2f22;
+  --grad-warm-end: #3d2e1b;
+  --grad-steel-start: #1b222a;
+  --grad-steel-end: #2d3845;
+  --grad-bronze-start: #2b2118;
+  --grad-showcase-1-start: #1c1c1c;
+  --grad-showcase-1-via: #2d261d;
+  --grad-showcase-2-start: #161b22;
+  --grad-showcase-2-via: #232933;
+  --grad-showcase-2-end: #4d5b6e;
+  --grad-showcase-3-start: #211d1a;
+  --grad-showcase-3-via: #3a2f23;
+  --grad-showcase-4-start: #18211d;
+  --grad-showcase-4-via: #23312b;
+  --grad-showcase-4-end: #567567;
+
+  /* Borders */
+  --border-light: #e5e5e5;
+  --border-dark: rgba(255, 255, 255, 0.08);
+
+  /* Semantic colors */
+  --success: #4caf50;
+  --warning: #ff9800;
+  --danger: #f44336;
+  --info: #2196f3;
+  --danger-soft: #fef2f2;
+  --danger-border: #fecaca;
+  --danger-ink: #b91c1c;
+  --danger-strong: #dc2626;
+  --danger-deep: #450a0a;
+  --danger-light: #f87171;
+
+  /* Layout */
+  --johar-max-width: 1320px;
+  --johar-radius-pill: 9999px;
+  --johar-radius-card: 1rem;
+  --johar-radius-panel: 1.5rem;
+}
+
+@theme inline {
+  /* Brand colors */
+  --color-brand-gold: var(--brand-gold);
+  --color-brand-gold-dark: var(--brand-gold-dark);
+  --color-brand-gold-ink: var(--brand-gold-ink);
+  /* Legacy alias kept for existing expo components: gold-light = tint */
+  --color-brand-gold-light: var(--brand-tint);
+  --color-brand-gold-accent: var(--brand-gold-accent);
+  --color-brand-gold-accent-dark: var(--brand-gold-accent-dark);
+  --color-brand-highlight: var(--brand-highlight);
+  --color-brand-tint: var(--brand-tint);
+
+  /* Ink colors */
+  --color-ink-950: var(--ink-950);
+  --color-ink-900: var(--ink-900);
+  --color-ink-850: var(--ink-850);
+  --color-ink-800: var(--ink-800);
+  --color-ink-750: var(--ink-750);
+  --color-ink-700: var(--ink-700);
+  --color-ink-600: var(--ink-600);
+  --color-ink-500: var(--ink-500);
+  --color-ink-400: var(--ink-400);
+  --color-ink-300: var(--ink-300);
+  --color-ink-200: var(--ink-200);
+  --color-ink-100: var(--ink-100);
+  --color-ink-50: var(--ink-50);
+
+  /* Legacy aliases used by the expo site */
+  --color-charcoal: var(--ink-900);
+  --color-surface-muted: var(--surface-muted);
+  --color-border-subtle: var(--border-light);
+
+  /* Named surfaces */
+  --color-surface-page: var(--surface-page);
+  --color-surface-tint: var(--surface-tint);
+  --color-surface-dark: var(--surface-dark);
+  --color-surface-dark-card: var(--surface-dark-card);
+  --color-surface-dark-elevated: var(--surface-dark-elevated);
+  --color-surface-dark-soft: var(--surface-dark-soft);
+  --color-surface-dark-ink: var(--surface-dark-ink);
+  --color-surface-dark-top: var(--surface-dark-top);
+  --color-surface-dark-hero: var(--surface-dark-hero);
+  --color-surface-dark-deep: var(--surface-dark-deep);
+  --color-surface-dark-base: var(--surface-dark-base);
+  --color-surface-dark-deeper: var(--surface-dark-deeper);
+  --color-surface-card: var(--surface-card);
+  --color-surface-card-hover: var(--surface-card-hover);
+  --color-grad-warm: var(--grad-warm);
+  --color-border-light: var(--border-light);
+  --color-border-dark: var(--border-dark);
+
+  /* Semantic colors */
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-info: var(--info);
+  --color-danger-soft: var(--danger-soft);
+  --color-danger-border: var(--danger-border);
+  --color-danger-ink: var(--danger-ink);
+  --color-danger-strong: var(--danger-strong);
+  --color-danger-deep: var(--danger-deep);
+  --color-danger-light: var(--danger-light);
+
+  /* Showcase card gradient presets */
+  --color-grad-showcase-1-start: var(--grad-showcase-1-start);
+  --color-grad-showcase-1-via: var(--grad-showcase-1-via);
+  --color-grad-showcase-2-start: var(--grad-showcase-2-start);
+  --color-grad-showcase-2-via: var(--grad-showcase-2-via);
+  --color-grad-showcase-2-end: var(--grad-showcase-2-end);
+  --color-grad-showcase-3-start: var(--grad-showcase-3-start);
+  --color-grad-showcase-3-via: var(--grad-showcase-3-via);
+  --color-grad-showcase-4-start: var(--grad-showcase-4-start);
+  --color-grad-showcase-4-via: var(--grad-showcase-4-via);
+  --color-grad-showcase-4-end: var(--grad-showcase-4-end);
+
+  /* JOHAR platform aliases (dark console) */
+  --color-johar-gold: var(--brand-gold-accent);
+  --color-johar-gold-light: var(--brand-highlight);
+  --color-johar-gold-dark: var(--brand-gold-accent-dark);
+  --color-johar-black: var(--surface-dark);
+  --color-johar-black-light: var(--surface-dark-elevated);
+  --color-johar-black-lighter: var(--ink-700);
+  --color-johar-gray-dark: var(--ink-600);
+  --color-johar-gray-mid: var(--ink-400);
+  --color-johar-gray-light: var(--ink-300);
+  --color-johar-white: #ffffff;
+  --color-johar-success: var(--success);
+  --color-johar-warning: var(--warning);
+  --color-johar-danger: var(--danger);
+  --color-johar-info: var(--info);
+
+  /* Typography — next/font exposes these CSS variables on <html> */
+  --font-sans: var(--font-poppins), var(--font-cairo), ui-sans-serif, system-ui,
+    sans-serif;
+  --font-arabic: var(--font-cairo), var(--font-poppins), ui-sans-serif,
+    system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo,
+    Consolas, monospace;
+
+  /* Shape */
+  --radius-pill: var(--johar-radius-pill);
+  --radius-card: var(--johar-radius-card);
+  --radius-panel: var(--johar-radius-panel);
+
+  /* Layout token: enables max-w-johar */
+  --container-johar: var(--johar-max-width);
+}
+
+/* Dark console scope: opt-in wrapper used by platform layouts */
+.theme-dark {
+  color-scheme: dark;
+  background-color: var(--surface-dark);
+  color: var(--ink-50);
+}

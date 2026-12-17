@@ -405,7 +405,8 @@ export const TECH_SHOWCASE_CARDS: TechShowcaseCard[] = [
     description:
       "Live multi-axis collaborative assembly line demonstrating sub-millimeter repeatability and zero-downtime tool changes.",
     specs: ["±0.02 mm precision", "18-sec cycle changeover", "OPC-UA native"],
-    gradientClass: "from-[#1c1c1c] via-[#2d261d] to-[#c4975b]/40",
+    gradientClass:
+      "from-grad-showcase-1-start via-grad-showcase-1-via to-brand-gold/40",
   },
   {
     id: "digital-twin",
@@ -415,7 +416,8 @@ export const TECH_SHOWCASE_CARDS: TechShowcaseCard[] = [
     description:
       "Interactive spatial simulation linking live floor sensors with global port transit feeds to predict bottlenecks days ahead.",
     specs: ["Live telemetry sync", "Scenario stress-testing", "API-first ERP"],
-    gradientClass: "from-[#161b22] via-[#232933] to-[#4d5b6e]/50",
+    gradientClass:
+      "from-grad-showcase-2-start via-grad-showcase-2-via to-grad-showcase-2-end/50",
   },
   {
     id: "laser-inspection",
@@ -425,7 +427,8 @@ export const TECH_SHOWCASE_CARDS: TechShowcaseCard[] = [
     description:
       "High-throughput machine vision rig inspecting 1,200 precision components per minute with automated reject sorting.",
     specs: ["1,200 parts/min", "4K multi-angle optics", "Zero contact"],
-    gradientClass: "from-[#211d1a] via-[#3a2f23] to-[#c4975b]/50",
+    gradientClass:
+      "from-grad-showcase-3-start via-grad-showcase-3-via to-brand-gold/50",
   },
   {
     id: "green-microgrid",
@@ -435,7 +438,8 @@ export const TECH_SHOWCASE_CARDS: TechShowcaseCard[] = [
     description:
       "Scalable industrial battery architecture engineered for peak-shaving and uninterrupted automated manufacturing lines.",
     specs: ["2.4 MWh modular rack", "96% round-trip eff.", "UL/IEC certified"],
-    gradientClass: "from-[#18211d] via-[#23312b] to-[#567567]/50",
+    gradientClass:
+      "from-grad-showcase-4-start via-grad-showcase-4-via to-grad-showcase-4-end/50",
   },
 ];
 

@@ -8,9 +8,9 @@ export function SupportersStrip() {
   const { t } = useLanguage();
 
   return (
-    <section className="py-12 bg-white border-t border-neutral-200">
+    <section className="py-12 bg-white border-t border-ink-200">
       <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
-        <p className="text-center text-xs font-bold uppercase tracking-wider text-neutral-500 mb-8">
+        <p className="text-center text-xs font-bold uppercase tracking-wider text-ink-400 mb-8">
           {t.supporters.title}
         </p>
 
@@ -20,10 +20,10 @@ export function SupportersStrip() {
               key={name}
               title={name}
               aria-label={name}
-              className="flex flex-col items-center gap-2 text-neutral-500 hover:text-[#232323] transition-colors"
+              className="flex flex-col items-center gap-2 text-ink-400 hover:text-ink-900 transition-colors"
             >
               {SUPPORTER_SVGS[idx % SUPPORTER_SVGS.length]}
-              <span className="text-[11px] font-medium text-neutral-500 text-center">
+              <span className="text-[11px] font-medium text-ink-400 text-center">
                 {name}
               </span>
             </div>

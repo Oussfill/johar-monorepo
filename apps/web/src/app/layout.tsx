@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Cairo, Poppins } from "next/font/google";
+import { Cairo, JetBrains_Mono, Poppins } from "next/font/google";
 import { LanguageProvider } from "@/i18n/LanguageContext";
 import "./globals.css";
 
@@ -14,6 +14,13 @@ const cairo = Cairo({
   subsets: ["arabic", "latin"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-cairo",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-jetbrains-mono",
   display: "swap",
 });
 
@@ -32,9 +39,9 @@ export default function RootLayout({
     <html
       lang="ar"
       dir="rtl"
-      className={`${poppins.variable} ${cairo.variable} scroll-smooth`}
+      className={`${poppins.variable} ${cairo.variable} ${jetbrainsMono.variable} scroll-smooth`}
     >
-      <body className="min-h-screen flex flex-col bg-white text-[#232323] font-sans">
+      <body className="min-h-screen flex flex-col bg-white text-ink-900 font-sans">
         <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>

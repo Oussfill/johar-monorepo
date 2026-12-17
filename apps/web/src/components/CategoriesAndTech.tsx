@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { ArrowUpRight, Layers, Sparkles, X } from "lucide-react";
 import { useLanguage } from "@/i18n/LanguageContext";
-import { TechCardTranslation } from "@/i18n/translations";
+import type { TechCardTranslation } from "@johar/shared";
 
 export function CategoriesAndTech() {
   const { t } = useLanguage();
@@ -16,16 +16,16 @@ export function CategoriesAndTech() {
       : t.categories.items.filter((cat) => cat.hallKey === selectedHallKey);
 
   return (
-    <section id="categories" className="py-16 lg:py-24 bg-[#F9F9F9]">
+    <section id="categories" className="py-16 lg:py-24 bg-surface-muted">
       <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8 space-y-20">
         {/* Product Categories List */}
         <div>
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
             <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-[#C4975B]">
+              <p className="text-xs font-bold uppercase tracking-wider text-brand-gold">
                 {t.categories.kicker}
               </p>
-              <h2 className="text-3xl sm:text-4xl font-bold text-[#232323] mt-2">
+              <h2 className="text-3xl sm:text-4xl font-bold text-ink-900 mt-2">
                 {t.categories.title}
               </h2>
             </div>
@@ -39,8 +39,8 @@ export function CategoriesAndTech() {
                   onClick={() => setSelectedHallKey(hall.key)}
                   className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                     selectedHallKey === hall.key
-                      ? "bg-[#C4975B] text-white"
-                      : "bg-white text-[#232323] border border-neutral-200 hover:border-[#C4975B]"
+                      ? "bg-brand-gold text-white"
+                      : "bg-white text-ink-900 border border-ink-200 hover:border-brand-gold"
                   }`}
                 >
                   {hall.label}
@@ -53,22 +53,22 @@ export function CategoriesAndTech() {
             {filteredCategories.map((cat) => (
               <div
                 key={cat.id}
-                className="rounded-2xl bg-white border border-neutral-200 p-6 flex flex-col justify-between hover:border-[#C4975B] hover:shadow-md transition-all"
+                className="rounded-2xl bg-white border border-ink-200 p-6 flex flex-col justify-between hover:border-brand-gold hover:shadow-md transition-all"
               >
                 <div>
                   <div className="flex items-center justify-between text-xs font-semibold">
-                    <span className="rounded-full bg-[#FAF6F0] px-3 py-1 text-[#C4975B]">
+                    <span className="rounded-full bg-brand-tint px-3 py-1 text-brand-gold">
                       {cat.hallLabel}
                     </span>
-                    <span className="text-neutral-500">
+                    <span className="text-ink-400">
                       {cat.exhibitorsCount} {t.categories.exhibitorsSuffix}
                     </span>
                   </div>
-                  <h3 className="text-lg font-bold text-[#232323] mt-4 flex items-center gap-2">
-                    <Layers className="h-4 w-4 text-[#C4975B] shrink-0" />
+                  <h3 className="text-lg font-bold text-ink-900 mt-4 flex items-center gap-2">
+                    <Layers className="h-4 w-4 text-brand-gold shrink-0" />
                     <span>{cat.name}</span>
                   </h3>
-                  <p className="mt-2 text-xs sm:text-sm text-neutral-600 leading-relaxed">
+                  <p className="mt-2 text-xs sm:text-sm text-ink-400 leading-relaxed">
                     {cat.summary}
                   </p>
                 </div>
@@ -81,14 +81,14 @@ export function CategoriesAndTech() {
         <div id="tech-showcase">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
             <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-[#C4975B]">
+              <p className="text-xs font-bold uppercase tracking-wider text-brand-gold">
                 {t.categories.techKicker}
               </p>
-              <h2 className="text-3xl sm:text-4xl font-bold text-[#232323] mt-2">
+              <h2 className="text-3xl sm:text-4xl font-bold text-ink-900 mt-2">
                 {t.categories.techTitle}
               </h2>
             </div>
-            <p className="text-sm text-neutral-600 max-w-md">
+            <p className="text-sm text-ink-400 max-w-md">
               {t.categories.techSubtitle}
             </p>
           </div>
@@ -97,7 +97,7 @@ export function CategoriesAndTech() {
             {t.categories.techItems.map((card) => (
               <article
                 key={card.id}
-                className="group rounded-3xl bg-white border border-neutral-200 overflow-hidden flex flex-col justify-between shadow-xs hover:shadow-xl transition-all duration-300"
+                className="group rounded-3xl bg-white border border-ink-200 overflow-hidden flex flex-col justify-between shadow-xs hover:shadow-xl transition-all duration-300"
               >
                 <div>
                   {/* CSS Gradient Artwork Block */}
@@ -109,18 +109,18 @@ export function CategoriesAndTech() {
                       <span className="rounded-full bg-white/15 backdrop-blur-xs px-3 py-1 text-[11px] font-semibold text-white">
                         {card.category}
                       </span>
-                      <Sparkles className="h-4 w-4 text-[#C4975B]" />
+                      <Sparkles className="h-4 w-4 text-brand-gold" />
                     </div>
-                    <p className="relative z-10 text-xs font-medium text-neutral-200">
+                    <p className="relative z-10 text-xs font-medium text-ink-200">
                       {card.hallTag}
                     </p>
                   </div>
 
                   <div className="p-6">
-                    <h3 className="text-base font-bold text-[#232323] group-hover:text-[#C4975B] transition-colors">
+                    <h3 className="text-base font-bold text-ink-900 group-hover:text-brand-gold transition-colors">
                       {card.title}
                     </h3>
-                    <p className="mt-2 text-xs sm:text-sm text-neutral-600 leading-relaxed">
+                    <p className="mt-2 text-xs sm:text-sm text-ink-400 leading-relaxed">
                       {card.description}
                     </p>
                   </div>
@@ -130,7 +130,7 @@ export function CategoriesAndTech() {
                   <button
                     type="button"
                     onClick={() => setActiveTech(card)}
-                    className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#232323] hover:text-[#C4975B] transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-ink-900 hover:text-brand-gold transition-colors cursor-pointer"
                   >
                     {t.categories.viewSpecs}
                     <ArrowUpRight className="h-4 w-4" />
@@ -149,13 +149,13 @@ export function CategoriesAndTech() {
           role="dialog"
           aria-modal="true"
         >
-          <div className="w-full max-w-md rounded-3xl bg-white p-7 shadow-2xl border border-neutral-200">
+          <div className="w-full max-w-md rounded-3xl bg-white p-7 shadow-2xl border border-ink-200">
             <div className="flex items-start justify-between gap-4">
               <div>
-                <span className="text-[11px] font-bold uppercase tracking-wider text-[#C4975B]">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-brand-gold">
                   {activeTech.category} · {activeTech.hallTag}
                 </span>
-                <h3 className="text-xl font-bold text-[#232323] mt-1">
+                <h3 className="text-xl font-bold text-ink-900 mt-1">
                   {activeTech.title}
                 </h3>
               </div>
@@ -163,23 +163,23 @@ export function CategoriesAndTech() {
                 type="button"
                 onClick={() => setActiveTech(null)}
                 aria-label="Close specs"
-                className="rounded-full p-1.5 text-neutral-500 hover:bg-neutral-100 cursor-pointer"
+                className="rounded-full p-1.5 text-ink-400 hover:bg-ink-100 cursor-pointer"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
-            <p className="mt-4 text-sm text-neutral-600 leading-relaxed">
+            <p className="mt-4 text-sm text-ink-400 leading-relaxed">
               {activeTech.description}
             </p>
             <div className="mt-5 space-y-2">
-              <p className="text-xs font-bold uppercase tracking-wider text-neutral-500">
+              <p className="text-xs font-bold uppercase tracking-wider text-ink-400">
                 {t.categories.keyParams}
               </p>
               <div className="flex flex-wrap gap-2">
                 {activeTech.specs.map((spec) => (
                   <span
                     key={spec}
-                    className="rounded-full bg-[#FAF6F0] border border-[#C4975B]/30 px-3.5 py-1 text-xs font-semibold text-[#232323]"
+                    className="rounded-full bg-brand-tint border border-brand-gold/30 px-3.5 py-1 text-xs font-semibold text-ink-900"
                   >
                     {spec}
                   </span>
@@ -190,7 +190,7 @@ export function CategoriesAndTech() {
               <button
                 type="button"
                 onClick={() => setActiveTech(null)}
-                className="rounded-full bg-[#232323] px-6 py-2 text-xs font-semibold text-white hover:bg-[#C4975B] transition-colors cursor-pointer"
+                className="rounded-full bg-ink-900 px-6 py-2 text-xs font-semibold text-white hover:bg-brand-gold transition-colors cursor-pointer"
               >
                 {t.categories.closePreview}
               </button>

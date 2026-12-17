@@ -66,7 +66,7 @@ export function StatsBar() {
     <section
       id="stats"
       ref={sectionRef}
-      className="bg-[#121212] text-white py-14 lg:py-18 border-y border-white/10"
+      className="bg-surface-dark-card text-white py-14 lg:py-18 border-y border-white/10"
     >
       <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6 divide-y sm:divide-y-0 lg:divide-x lg:rtl:divide-x-reverse divide-white/10">
@@ -75,7 +75,7 @@ export function StatsBar() {
               key={stat.label}
               className="pt-6 sm:pt-0 lg:px-6 first:lg:ps-0 last:lg:pe-0 text-center lg:text-start"
             >
-              <div className="text-3xl sm:text-4xl lg:text-[2.65rem] font-bold tracking-tight text-[#C4975B]">
+              <div className="text-3xl sm:text-4xl lg:text-[2.65rem] font-bold tracking-tight text-brand-gold">
                 <AnimatedNumber
                   target={stat.value}
                   suffix={stat.suffix}
@@ -85,7 +85,7 @@ export function StatsBar() {
               <p className="mt-2 text-base font-semibold text-white">
                 {stat.label}
               </p>
-              <p className="mt-1 text-xs text-neutral-400">{stat.sublabel}</p>
+              <p className="mt-1 text-xs text-ink-300">{stat.sublabel}</p>
             </div>
           ))}
         </div>

@@ -1,4 +1,4 @@
-export type Locale = "ar" | "fr" | "en";
+import type { Locale } from "./locales";
 
 export interface NavLinkItem {
   label: string;

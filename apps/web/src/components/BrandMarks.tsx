@@ -5,8 +5,8 @@ import { useLanguage } from "@/i18n/LanguageContext";
 
 export function BrandLogo({ dark = false }: { dark?: boolean }) {
   const { t, locale } = useLanguage();
-  const strokeColor = dark ? "#FFFFFF" : "#232323";
-  const accentColor = "#C4975B";
+  const strokeColor = dark ? "var(--ink-50)" : "var(--ink-900)";
+  const accentColor = "var(--brand-gold)";
 
   return (
     <div className="inline-flex items-center gap-3 select-none">
@@ -42,12 +42,12 @@ export function BrandLogo({ dark = false }: { dark?: boolean }) {
         <span
           className={`text-lg font-bold tracking-wide ${
             locale === "ar" ? "" : "uppercase tracking-wider"
-          } ${dark ? "text-white" : "text-[#232323]"}`}
+          } ${dark ? "text-white" : "text-ink-900"}`}
         >
           {t.brand.name}
         </span>
         <span
-          className={`text-[10px] font-medium text-[#C4975B] ${
+          className={`text-[10px] font-medium text-brand-gold ${
             locale === "ar" ? "" : "tracking-[0.18em] uppercase"
           }`}
         >
@@ -76,7 +76,7 @@ export function OrganizerLogo() {
           stroke="currentColor"
           strokeWidth="2"
         />
-        <path d="M14 10L20 21H8L14 10Z" fill="#C4975B" />
+        <path d="M14 10L20 21H8L14 10Z" fill="var(--brand-gold)" />
       </svg>
       <div className="flex flex-col leading-none">
         <span
@@ -87,7 +87,7 @@ export function OrganizerLogo() {
           {t.brand.organizerName}
         </span>
         <span
-          className={`text-[10px] text-neutral-400 mt-0.5 ${
+          className={`text-[10px] text-ink-300 mt-0.5 ${
             locale === "ar" ? "" : "tracking-wider uppercase"
           }`}
         >

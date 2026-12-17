@@ -5,52 +5,76 @@ import React, {
   useCallback,
   useContext,
   useEffect,
+  useMemo,
   useState,
 } from "react";
-import { Locale, SiteDictionary, TRANSLATIONS } from "./translations";
+import {
+  applyLocaleToDocument,
+  createJoharI18n,
+  DEFAULT_LOCALE,
+  LOCALE_STORAGE_KEY,
+  readStoredLocale,
+  type Direction,
+  type Locale,
+  type PlatformTranslate,
+  type SiteDictionary,
+} from "@johar/shared";
 
 interface LanguageContextValue {
   locale: Locale;
-  dir: "rtl" | "ltr";
+  dir: Direction;
+  /** Typed dictionary for the public expo site. */
   t: SiteDictionary;
+  /** Flat/dotted translator for the JOHAR platform console. */
+  tp: PlatformTranslate;
   setLocale: (next: Locale) => void;
 }
-
-const STORAGE_KEY = "jawhar_locale";
 
 const LanguageContext = createContext<LanguageContextValue | undefined>(
   undefined
 );
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>("ar");
+  const [locale, setLocaleState] = useState<Locale>(DEFAULT_LOCALE);
 
   useEffect(() => {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved === "ar" || saved === "fr" || saved === "en") {
+    const stored = readStoredLocale(window.localStorage);
+    if (stored !== DEFAULT_LOCALE) {
       // Sync saved locale asynchronously via microtask to avoid synchronous setState-in-effect
-      Promise.resolve().then(() => setLocaleState(saved));
+      Promise.resolve().then(() => setLocaleState(stored));
+    }
+    try {
+      // Migrates legacy keys (jawhar_locale / johar_lang) to the unified key.
+      window.localStorage.setItem(LOCALE_STORAGE_KEY, stored);
+    } catch {
+      // Storage can be unavailable in private browsing; keep in-memory locale.
     }
   }, []);
 
   useEffect(() => {
-    const dir = locale === "ar" ? "rtl" : "ltr";
-    document.documentElement.lang = locale;
-    document.documentElement.dir = dir;
-    document.title = TRANSLATIONS[locale].brand.siteTitle;
+    const i18n = createJoharI18n(locale);
+    applyLocaleToDocument(locale, document, i18n.expo.brand.siteTitle);
   }, [locale]);
 
   const setLocale = useCallback((next: Locale) => {
     setLocaleState(next);
-    localStorage.setItem(STORAGE_KEY, next);
+    try {
+      window.localStorage.setItem(LOCALE_STORAGE_KEY, next);
+    } catch {
+      // Ignore storage write failures.
+    }
   }, []);
 
-  const value: LanguageContextValue = {
-    locale,
-    dir: locale === "ar" ? "rtl" : "ltr",
-    t: TRANSLATIONS[locale],
-    setLocale,
-  };
+  const value = useMemo<LanguageContextValue>(() => {
+    const i18n = createJoharI18n(locale);
+    return {
+      locale,
+      dir: i18n.dir,
+      t: i18n.expo,
+      tp: i18n.tp,
+      setLocale,
+    };
+  }, [locale, setLocale]);
 
   return (
     <LanguageContext.Provider value={value}>

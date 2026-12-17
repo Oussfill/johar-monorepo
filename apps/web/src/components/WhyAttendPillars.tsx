@@ -10,7 +10,7 @@ import {
   TrendingUp,
 } from "lucide-react";
 import { useLanguage } from "@/i18n/LanguageContext";
-import { PillarTranslation } from "@/i18n/translations";
+import type { PillarTranslation } from "@johar/shared";
 
 const ICON_MAP: Record<
   PillarTranslation["iconName"],
@@ -32,14 +32,14 @@ export function WhyAttendPillars() {
       <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div className="max-w-2xl">
-            <p className="text-xs font-bold uppercase tracking-wider text-[#C4975B]">
+            <p className="text-xs font-bold uppercase tracking-wider text-brand-gold">
               {t.pillars.kicker}
             </p>
-            <h2 className="text-3xl sm:text-4xl font-bold text-[#232323] mt-2">
+            <h2 className="text-3xl sm:text-4xl font-bold text-ink-900 mt-2">
               {t.pillars.title}
             </h2>
           </div>
-          <p className="text-sm sm:text-base text-neutral-600 max-w-md">
+          <p className="text-sm sm:text-base text-ink-400 max-w-md">
             {t.pillars.subtitle}
           </p>
         </div>
@@ -50,20 +50,20 @@ export function WhyAttendPillars() {
             return (
               <div
                 key={pillar.number}
-                className="group rounded-3xl border border-neutral-200 bg-[#F9F9F9] hover:bg-white p-7 transition-all duration-200 hover:border-[#C4975B] hover:shadow-lg"
+                className="group rounded-3xl border border-ink-200 bg-surface-muted hover:bg-white p-7 transition-all duration-200 hover:border-brand-gold hover:shadow-lg"
               >
                 <div className="flex items-center justify-between mb-6">
-                  <span className="text-3xl font-bold tracking-tight text-[#C4975B]">
+                  <span className="text-3xl font-bold tracking-tight text-brand-gold">
                     {pillar.number}
                   </span>
-                  <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white border border-neutral-200 text-[#232323] group-hover:bg-[#C4975B] group-hover:text-white group-hover:border-[#C4975B] transition-colors">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white border border-ink-200 text-ink-900 group-hover:bg-brand-gold group-hover:text-white group-hover:border-brand-gold transition-colors">
                     <Icon className="h-5 w-5" />
                   </div>
                 </div>
-                <h3 className="text-lg font-bold text-[#232323]">
+                <h3 className="text-lg font-bold text-ink-900">
                   {pillar.title}
                 </h3>
-                <p className="mt-2.5 text-sm text-neutral-600 leading-relaxed">
+                <p className="mt-2.5 text-sm text-ink-400 leading-relaxed">
                   {pillar.description}
                 </p>
               </div>

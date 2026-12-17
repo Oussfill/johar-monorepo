@@ -1,29 +1,52 @@
 @import "tailwindcss";
+@import "@johar/ui/tokens.css";
 
-@theme inline {
-  --color-brand-gold: #c4975b;
-  --color-brand-gold-dark: #a67c44;
-  --color-brand-gold-light: #faf6f0;
-  --color-charcoal: #232323;
-  --color-surface-muted: #f9f9f9;
-  --color-border-subtle: #e5e5e5;
-  --font-sans: var(--font-poppins), var(--font-cairo), ui-sans-serif, system-ui, sans-serif;
-}
+/* Scan shared UI primitives so their Tailwind utilities are generated. */
+@source "../../../../packages/ui/src";
 
 html {
   scroll-behavior: smooth;
 }
 
 body {
-  background-color: #ffffff;
-  color: #232323;
+  background-color: var(--surface-page);
+  color: var(--ink-900);
   font-family: var(--font-poppins), var(--font-cairo), ui-sans-serif, system-ui, sans-serif;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
 
+/* Arabic uses Cairo first; French/English use Poppins first. */
 html[lang="ar"] body {
   font-family: var(--font-cairo), var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+}
+
+html[lang="fr"] body,
+html[lang="en"] body {
+  font-family: var(--font-poppins), var(--font-cairo), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: var(--brand-gold);
+    color: var(--ink-950);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 /* Subtle architectural grid pattern for CSS gradient visual blocks */
