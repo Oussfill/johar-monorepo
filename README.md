@@ -58,5 +58,8 @@ Executed milestone by milestone (see `docs/` once planning docs are added):
 - [x] M2 — design tokens & unified i18n
 - [x] M3 — PostgreSQL + unified API (remove Prisma/SQLite)
 - [x] M4 — migrate admin console into `/platform`
-- [ ] M5 — public site integration & branding
-- [ ] M6 — cleanup, testing, docs
+- [x] M5 — public site integration & unified JOHAR branding
+- [x] M6 — cleanup & dead-code removal (0 lint warnings)
+- [x] M7 — testing (109 API unit tests) & docs
+
+See `docs/MERGE_REPORT.md` for the full merge summary and verification notes.
