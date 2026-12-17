@@ -57,6 +57,6 @@ Executed milestone by milestone (see `docs/` once planning docs are added):
 - [x] M1 — monorepo structure & dependencies
 - [x] M2 — design tokens & unified i18n
 - [x] M3 — PostgreSQL + unified API (remove Prisma/SQLite)
-- [ ] M4 — migrate admin console into `/platform`
+- [x] M4 — migrate admin console into `/platform`
 - [ ] M5 — public site integration & branding
 - [ ] M6 — cleanup, testing, docs

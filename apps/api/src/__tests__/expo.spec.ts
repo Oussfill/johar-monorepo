@@ -253,3 +253,59 @@ describe("ExpoController admin secret", () => {
     expect(result).toEqual({ counts: {}, registrations: [] });
   });
 });
+
+describe("ExpoController SUPER_ADMIN JWT", () => {
+  const service = {
+    createRegistration: jest.fn(),
+    subscribe: jest.fn(),
+    createInquiry: jest.fn(),
+    getAdminStats: jest.fn().mockResolvedValue({ counts: {}, registrations: [] }),
+  };
+
+  afterEach(() => {
+    service.getAdminStats.mockClear();
+  });
+
+  it("rejects a JWT without the SUPER_ADMIN role", async () => {
+    const jwtService = {
+      verify: jest.fn().mockReturnValue({ sub: "u1", roles: ["TENANT_ADMIN"] }),
+    };
+    const controller = new ExpoController(service as any, jwtService as any);
+    await expect(
+      controller.adminStats(undefined, "50", "Bearer some.token")
+    ).rejects.toBeInstanceOf(UnauthorizedException);
+    expect(service.getAdminStats).not.toHaveBeenCalled();
+  });
+
+  it("rejects when the JWT is expired or malformed", async () => {
+    const jwtService = { verify: jest.fn().mockImplementation(() => { throw new Error("expired"); }) };
+    const controller = new ExpoController(service as any, jwtService as any);
+    await expect(
+      controller.adminStats(undefined, "50", "Bearer bad.token")
+    ).rejects.toBeInstanceOf(UnauthorizedException);
+  });
+
+  it("accepts a valid SUPER_ADMIN JWT", async () => {
+    const jwtService = {
+      verify: jest.fn().mockReturnValue({ sub: "admin", roles: ["SUPER_ADMIN"] }),
+    };
+    const controller = new ExpoController(service as any, jwtService as any);
+    const result = await controller.adminStats(undefined, "25", "Bearer abc.def.ghi");
+    expect(jwtService.verify).toHaveBeenCalledWith("abc.def.ghi");
+    expect(service.getAdminStats).toHaveBeenCalledWith("25");
+    expect(result).toEqual({ counts: {}, registrations: [] });
+  });
+
+  it("still accepts the admin secret when both are provided", async () => {
+    const jwtService = { verify: jest.fn() };
+    const controller = new ExpoController(service as any, jwtService as any);
+    process.env.ADMIN_SECRET = "super-secret-admin-key";
+    try {
+      await controller.adminStats("super-secret-admin-key", "10", "Bearer ignored");
+    } finally {
+      delete process.env.ADMIN_SECRET;
+    }
+    expect(jwtService.verify).not.toHaveBeenCalled();
+    expect(service.getAdminStats).toHaveBeenCalledWith("10");
+  });
+});

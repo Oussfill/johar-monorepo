@@ -1,6 +1,7 @@
 import arPlatform from "./locales/platform/ar.json";
 import frPlatform from "./locales/platform/fr.json";
 import enPlatform from "./locales/platform/en.json";
+import { CONSOLE_TRANSLATIONS } from "./console";
 import { DEFAULT_LOCALE, type Locale } from "./locales";
 
 /**
@@ -18,9 +19,9 @@ export interface PlatformDictionary {
 export type PlatformInterpolationValues = Record<string, string | number>;
 
 export const PLATFORM_TRANSLATIONS: Record<Locale, PlatformDictionary> = {
-  ar: arPlatform as PlatformDictionary,
-  fr: frPlatform as PlatformDictionary,
-  en: enPlatform as PlatformDictionary,
+  ar: { ...(arPlatform as PlatformDictionary), ...CONSOLE_TRANSLATIONS.ar, console: CONSOLE_TRANSLATIONS.ar },
+  fr: { ...(frPlatform as PlatformDictionary), ...CONSOLE_TRANSLATIONS.fr, console: CONSOLE_TRANSLATIONS.fr },
+  en: { ...(enPlatform as PlatformDictionary), ...CONSOLE_TRANSLATIONS.en, console: CONSOLE_TRANSLATIONS.en },
 };
 
 export function getPlatformDictionary(locale: Locale): PlatformDictionary {
