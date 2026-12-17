@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException, BadRequestException, ConflictException } from "@nestjs/common";
+import { Injectable, NotFoundException, BadRequestException } from "@nestjs/common";
 import { InjectRepository } from "@nestjs/typeorm";
 import { Repository } from "typeorm";
 import { Asset, AssetEvent, DigitalPassport } from "./asset.entity";
@@ -173,7 +173,7 @@ export class AssetsService {
   }
 
   async createPassport(assetId: string): Promise<DigitalPassport> {
-    const asset = await this.findById(assetId);
+    await this.findById(assetId);
 
     const lastPassport = await this.passportRepo.findOne({
       where: { assetId },

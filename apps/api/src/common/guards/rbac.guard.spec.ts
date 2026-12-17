@@ -1,6 +1,6 @@
 import { ExecutionContext, ForbiddenException } from "@nestjs/common";
 import { Reflector } from "@nestjs/core";
-import { RbacGuard, RequireRoles, RequirePermission } from "./rbac.guard";
+import { RbacGuard } from "./rbac.guard";
 import { TenantContext } from "../types/tenant.types";
 
 describe("RbacGuard", () => {

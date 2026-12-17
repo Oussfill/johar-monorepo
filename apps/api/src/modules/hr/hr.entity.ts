@@ -8,7 +8,6 @@ import {
   JoinColumn,
 } from "typeorm";
 import { Organization } from "../organizations/organization.entity";
-import { User } from "../users/user.entity";
 
 @Entity("worker_types")
 export class WorkerType {

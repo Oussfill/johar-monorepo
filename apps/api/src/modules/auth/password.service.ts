@@ -197,7 +197,7 @@ export class PasswordService {
     return false;
   }
 
-  async generateMfaSecret(userId: string, name: string): Promise<{ secret: string; otpauthUrl: string }> {
+  async generateMfaSecret(userId: string, _name: string): Promise<{ secret: string; otpauthUrl: string }> {
     const secret = authenticator.generateSecret();
     const user = await this.userRepo.findOne({ where: { id: userId } });
     if (!user) throw new BadRequestException("User not found");

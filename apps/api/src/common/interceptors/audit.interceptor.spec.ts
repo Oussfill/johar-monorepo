@@ -1,5 +1,5 @@
 import { ExecutionContext, CallHandler } from "@nestjs/common";
-import { Observable, of, throwError } from "rxjs";
+import { of, throwError } from "rxjs";
 import { AuditInterceptor } from "./audit.interceptor";
 import { Repository } from "typeorm";
 import { AuditLog } from "../../modules/audit/audit.entity";

@@ -1,6 +1,6 @@
 import { ExecutionContext, ForbiddenException, UnauthorizedException } from "@nestjs/common";
 import { Reflector } from "@nestjs/core";
-import { AbacGuard, TenantIsolated, ResourceOwner, RequireAbacPermission } from "./abac.guard";
+import { AbacGuard } from "./abac.guard";
 import { TenantContext } from "../types/tenant.types";
 
 describe("AbacGuard", () => {

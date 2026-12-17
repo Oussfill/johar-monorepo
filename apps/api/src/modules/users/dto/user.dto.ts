@@ -1,5 +1,5 @@
-import { IsString, IsOptional, IsBoolean, IsEmail, MinLength, MaxLength } from "class-validator";
-import { ApiProperty, ApiPropertyOptional } from "@nestjs/swagger";
+import { IsString, IsOptional, IsEmail, MinLength, MaxLength } from "class-validator";
+import { ApiPropertyOptional } from "@nestjs/swagger";
 
 export class UpdateUserDto {
   @ApiPropertyOptional()

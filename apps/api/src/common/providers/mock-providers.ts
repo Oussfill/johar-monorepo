@@ -8,7 +8,7 @@ import {
 } from "./provider.interfaces";
 
 export class MockEmailProvider implements EmailProvider {
-  async send(to: string, subject: string, html: string) {
+  async send(to: string, subject: string, _html: string) {
     console.log(`[MOCK EMAIL] To: ${to}, Subject: ${subject}`);
     return { success: true, messageId: `mock-email-${Date.now()}` };
   }

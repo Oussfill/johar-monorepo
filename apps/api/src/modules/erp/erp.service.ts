@@ -14,7 +14,6 @@ import {
   SalesOrder,
   SalesInvoice,
 } from "./erp.entity";
-import { User } from "../users/user.entity";
 
 const PURCHASE_REQUEST_TRANSITIONS: Record<string, string[]> = {
   DRAFT: ["SUBMITTED", "CANCELLED"],

@@ -32,7 +32,7 @@ export class TrustService {
     return this.verifications.save(verification);
   }
 
-  async status(organizationId: string, user: any): Promise<any> {
+  async status(organizationId: string, _user: any): Promise<any> {
     const list = await this.verifications.find({ where: { organizationId }, order: { createdAt: "DESC" } });
     const approved = new Set(list.filter((v) => v.status === "APPROVED").map((v) => v.factor));
     return {

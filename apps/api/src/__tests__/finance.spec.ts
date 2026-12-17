@@ -1,4 +1,4 @@
-import { USERS, TENANTS } from "./fixtures";
+import { USERS } from "./fixtures";
 
 describe("Finance - Business Rules", () => {
   describe("Invoice Numbering", () => {

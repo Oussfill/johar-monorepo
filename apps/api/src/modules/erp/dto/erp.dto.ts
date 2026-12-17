@@ -1,4 +1,4 @@
-import { IsString, IsOptional, IsNumber, IsPositive, IsArray } from "class-validator";
+import { IsString, IsOptional, IsNumber, IsPositive } from "class-validator";
 import { ApiProperty, ApiPropertyOptional } from "@nestjs/swagger";
 
 export class CreateErpSupplierDto {

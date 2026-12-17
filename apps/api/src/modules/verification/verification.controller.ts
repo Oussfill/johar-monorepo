@@ -1,6 +1,5 @@
-import { Controller, Get, Param, UseGuards } from "@nestjs/common";
-import { ApiTags, ApiOperation, ApiBearerAuth } from "@nestjs/swagger";
-import { JwtAuthGuard } from "../auth/jwt-auth.guard";
+import { Controller, Get, Param } from "@nestjs/common";
+import { ApiTags, ApiOperation } from "@nestjs/swagger";
 import { AssetsService } from "../assets/assets.service";
 import { Public } from "../../common/decorators/public.decorator";
 

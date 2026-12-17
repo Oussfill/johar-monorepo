@@ -4,7 +4,6 @@ import {
   Post,
   Param,
   Body,
-  Query,
   UseGuards,
   HttpCode,
   HttpStatus,

@@ -18,7 +18,7 @@ import {
 
 const logger = new Logger("ProvidersModule");
 
-function getProvider<T>(name: string, mockClass: any, allowedValues: string[]): any {
+function getProvider(name: string, mockClass: any, allowedValues: string[]): any {
   const value = process.env[name] || "console";
   if (!allowedValues.includes(value)) {
     logger.warn(`Unknown ${name}="${value}", falling back to mock. Allowed: ${allowedValues.join(", ")}`);

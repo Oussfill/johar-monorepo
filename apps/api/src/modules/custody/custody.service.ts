@@ -3,7 +3,6 @@ import { InjectRepository } from "@nestjs/typeorm";
 import { Repository } from "typeorm";
 import { CustodyVault, CustodyTransferRequest } from "./custody.entity";
 import { Asset } from "../assets/asset.entity";
-import { User } from "../users/user.entity";
 
 @Injectable()
 export class CustodyService {

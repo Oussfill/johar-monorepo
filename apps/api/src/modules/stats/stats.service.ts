@@ -47,7 +47,7 @@ export class StatsService {
     return Math.sign(x) * y;
   }
 
-  private studentTPValue(t: number, df: number): number {
+  private studentTPValue(t: number, _df: number): number {
     // Gaussian approximation of the two-tailed Student-t distribution tail
     const tail = 2 * (1 - this.normalCdf(Math.abs(t)));
     return Math.min(1, Math.max(0, tail));
@@ -57,7 +57,6 @@ export class StatsService {
     // Tiku's approximation of the F distribution survival function
     if (f < 0) return 1;
     const x = (df2 * f) / (df1 * f + df2);
-    const a = df2 / 2;
     const b = df1 / 2;
     const z = 1 - Math.pow(1 - x, b);
     return Math.min(1, Math.max(0, 1 - z));

@@ -35,7 +35,7 @@ describeGate("Real PostgreSQL integration", () => {
   let financeService: any;
   let passwordService: any;
   let passwordController: any;
-  let complianceService: any;
+  let _complianceService: any;
   let complianceController: any;
   let labsService: any;
   let labsController: any;
@@ -50,8 +50,8 @@ describeGate("Real PostgreSQL integration", () => {
   let trustController: any;
   let userRepo: any;
   let roleRepo: any;
-  let memberRepo: any;
-  let mfaRepo: any;
+  let _memberRepo: any;
+  let _mfaRepo: any;
 
   const birth = `${Date.now()}`;
 
@@ -148,7 +148,7 @@ describeGate("Real PostgreSQL integration", () => {
     financeService = await import("../modules/finance/finance.service").then((m) => app.get(m.FinanceService));
     passwordService = await import("../modules/auth/password.service").then((m) => app.get(m.PasswordService));
     passwordController = await import("../modules/auth/password.controller").then((m) => app.get(m.PasswordController));
-    complianceService = await import("../modules/compliance/compliance.service").then((m) => app.get(m.ComplianceService));
+    _complianceService = await import("../modules/compliance/compliance.service").then((m) => app.get(m.ComplianceService));
     complianceController = await import("../modules/compliance/compliance.controller").then((m) => app.get(m.ComplianceController));
     labsService = await import("../modules/labs/labs.service").then((m) => app.get(m.LabsService));
     labsController = await import("../modules/labs/labs.controller").then((m) => app.get(m.LabsController));
@@ -169,8 +169,8 @@ describeGate("Real PostgreSQL integration", () => {
 
     userRepo = app.get(getRepositoryToken(User));
     roleRepo = app.get(getRepositoryToken(Role));
-    memberRepo = app.get(getRepositoryToken(OrganizationMember));
-    mfaRepo = app.get(getRepositoryToken(MfaDevice));
+    _memberRepo = app.get(getRepositoryToken(OrganizationMember));
+    _mfaRepo = app.get(getRepositoryToken(MfaDevice));
 
     for (const name of ALL_ROLES) {
       const role = await roleRepo.save(roleRepo.create({ name, description: name, isSystem: true, isActive: true }));
