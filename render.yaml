@@ -1,0 +1,32 @@
+databases:
+  - name: johar-db
+    plan: free
+    databaseName: johar_db
+    user: johar
+
+services:
+  - type: web
+    name: johar-api
+    runtime: node
+    plan: free
+    rootDir: .
+    buildCommand: npm ci --include=dev && npm run build --workspace=@johar/api
+    startCommand: npm run db:migrate && npm run db:seed && npm run start --workspace=@johar/api
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: johar-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: ADMIN_SECRET
+        sync: false
+      - key: SEED_ADMIN_PASSWORD
+        sync: false
+      - key: CORS_ORIGIN
+        sync: false
