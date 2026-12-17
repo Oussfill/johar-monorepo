@@ -29,7 +29,6 @@ import { TrustModule } from "./modules/trust/trust.module";
 import { StatsModule } from "./modules/stats/stats.module";
 import { ControlCenterModule } from "./modules/control-center/control-center.module";
 import { ProvidersModule } from "./common/providers/providers.module";
-import { SupabaseModule } from "./supabase/supabase.module";
 import { HealthModule } from "./health/health.module";
 import { MetricsModule } from "./common/metrics/metrics.module";
 import { TenantMiddleware } from "./common/middleware/tenant.middleware";
@@ -91,7 +90,6 @@ import { RbacGuard } from "./common/guards/rbac.guard";
     StatsModule,
     ControlCenterModule,
     ProvidersModule,
-    SupabaseModule,
     HealthModule,
     MetricsModule,
   ],
