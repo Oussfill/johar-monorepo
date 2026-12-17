@@ -25,9 +25,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "جوهر 2027 | Jawhar International B2B Trade Exhibition",
+  title: "JOHAR 2027 | International B2B Trade Exhibition",
   description:
-    "Connect with 1,450+ international manufacturers, technology innovators, and verified global buyers at Jawhar Trade Expo 2027.",
+    "Connect with 1,450+ international manufacturers, technology innovators, and verified global buyers at JOHAR Trade Expo 2027.",
 };
 
 export default function RootLayout({

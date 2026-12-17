@@ -937,11 +937,11 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
 
   fr: {
     brand: {
-      name: "Jawhar",
-      subtitle: "Jawhar Trade Expo · Édition 2027",
-      organizerName: "Groupe Jawhar Global",
+      name: "JOHAR",
+      subtitle: "JOHAR Trade Expo · Édition 2027",
+      organizerName: "Groupe JOHAR Global",
       organizerSub: "Expositions Internationales",
-      siteTitle: "Jawhar 2027 | Salon International B2B",
+      siteTitle: "JOHAR 2027 | Salon International B2B",
     },
     nav: {
       organizedBy: "Organisé par",
@@ -964,7 +964,7 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
               heading: "Opportunités d'exposition",
               links: [
                 {
-                  label: "Pourquoi exposer chez Jawhar ?",
+                  label: "Pourquoi exposer chez JOHAR ?",
                   href: "#audience",
                   description: "Touchez plus de 42 000 décideurs achats qualifiés",
                 },
@@ -1126,7 +1126,7 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
     hero: {
       dateText: "14–17 Octobre 2027",
       venueText: "Metro International Expo Center · Halls 1–6",
-      headlinePrefix: "Jawhar : Là où l'Industrie ",
+      headlinePrefix: "JOHAR : Là où l'Industrie ",
       headlineAccent: "Connecte & Négocie",
       subtitle:
         "Le salon professionnel B2B de référence réunissant fabricants de précision, pionniers de la supply chain et acheteurs institutionnels de plus de 115 pays durant quatre journées décisives.",
@@ -1156,7 +1156,7 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
           id: "spring-2027",
           season: "Édition de Printemps",
           badge: "Inscriptions Ouvertes",
-          title: "Jawhar Expo — Printemps 2027",
+          title: "JOHAR Expo — Printemps 2027",
           dates: "15–18 Avril 2027",
           venue: "Halls 1–4 · Metro International Expo Center",
           description:
@@ -1173,7 +1173,7 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
           id: "autumn-2027",
           season: "Édition Phare",
           badge: "Réservation Active",
-          title: "Jawhar Expo — Automne 2027",
+          title: "JOHAR Expo — Automne 2027",
           dates: "14–17 Octobre 2027",
           venue: "Halls 1–6 · Metro International Expo Center",
           description:
@@ -1244,7 +1244,7 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
     ],
     pillars: {
       kicker: "Pourquoi Participer",
-      title: "Six Piliers Stratégiques de Jawhar Expo",
+      title: "Six Piliers Stratégiques de JOHAR Expo",
       subtitle:
         "Chaque mètre carré est structuré pour maximiser la découverte de fournisseurs, la validation technique et le retour sur investissement.",
       items: [
@@ -1497,7 +1497,7 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
       kicker: "Salons Responsables",
       title: "Notre Engagement Durable en Trois Piliers",
       subtitle:
-        "Jawhar Expo intègre des standards environnementaux mesurables dans les stands, l'énergie des halls et le numérique.",
+        "JOHAR Expo intègre des standards environnementaux mesurables dans les stands, l'énergie des halls et le numérique.",
       items: [
         {
           title: "Stands Modulaires Zéro Déchet",
@@ -1573,7 +1573,7 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
           ],
         },
       ],
-      copyright: "© 2027 Groupe Jawhar Global Expositions. Tous droits réservés.",
+      copyright: "© 2027 Groupe JOHAR Global Expositions. Tous droits réservés.",
       privacy: "Confidentialité",
       terms: "Conditions d'utilisation",
       accessibility: "Accessibilité",
@@ -1583,7 +1583,7 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
     },
     modal: {
       visitorHeading: "Demander votre Badge Visiteur",
-      exhibitorHeading: "Réserver un Stand à Jawhar",
+      exhibitorHeading: "Réserver un Stand à JOHAR",
       visitorSubtitle:
         "Accréditation professionnelle offerte aux acheteurs vérifiés, distributeurs et équipes achats.",
       exhibitorSubtitle:
@@ -1622,11 +1622,11 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
 
   en: {
     brand: {
-      name: "Jawhar",
-      subtitle: "Jawhar Trade Expo · 2027 Edition",
-      organizerName: "Jawhar Global Group",
+      name: "JOHAR",
+      subtitle: "JOHAR Trade Expo · 2027 Edition",
+      organizerName: "JOHAR Global Group",
       organizerSub: "International Exhibitions",
-      siteTitle: "Jawhar 2027 | International B2B Trade Exhibition",
+      siteTitle: "JOHAR 2027 | International B2B Trade Exhibition",
     },
     nav: {
       organizedBy: "Organized by",
@@ -1649,7 +1649,7 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
               heading: "Exhibition Opportunities",
               links: [
                 {
-                  label: "Why Exhibit at Jawhar",
+                  label: "Why Exhibit at JOHAR",
                   href: "#audience",
                   description: "Reach 42,000+ qualified procurement leaders",
                 },
@@ -1811,7 +1811,7 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
     hero: {
       dateText: "14–17 October 2027",
       venueText: "Metro International Expo Center · Halls 1–6",
-      headlinePrefix: "Jawhar: Where Global Industry ",
+      headlinePrefix: "JOHAR: Where Global Industry ",
       headlineAccent: "Connects & Trades",
       subtitle:
         "The premier international B2B trade exhibition uniting precision manufacturers, supply-chain pioneers, and institutional buyers from over 115 countries across four high-impact days.",
@@ -1841,7 +1841,7 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
           id: "spring-2027",
           season: "Spring Edition",
           badge: "Registration Open",
-          title: "Jawhar Expo — Spring 2027",
+          title: "JOHAR Expo — Spring 2027",
           dates: "15–18 April 2027",
           venue: "Halls 1–4 · Metro International Expo Center",
           description:
@@ -1858,7 +1858,7 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
           id: "autumn-2027",
           season: "Flagship Edition",
           badge: "Stand Booking Active",
-          title: "Jawhar Expo — Autumn 2027",
+          title: "JOHAR Expo — Autumn 2027",
           dates: "14–17 October 2027",
           venue: "Halls 1–6 · Metro International Expo Center",
           description:
@@ -1929,7 +1929,7 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
     ],
     pillars: {
       kicker: "Why Attend",
-      title: "Six Strategic Pillars of Jawhar Expo",
+      title: "Six Strategic Pillars of JOHAR Expo",
       subtitle:
         "Every square meter of the exhibition is structured to maximize qualified discovery, technical validation, and commercial ROI.",
       items: [
@@ -2182,7 +2182,7 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
       kicker: "Responsible Exhibitions",
       title: "Our Three-Pillar Sustainability Commitment",
       subtitle:
-        "Jawhar Expo embeds measurable environmental standards across stand construction, hall energy, and digital operations.",
+        "JOHAR Expo embeds measurable environmental standards across stand construction, hall energy, and digital operations.",
       items: [
         {
           title: "Modular Zero-Waste Stands",
@@ -2258,7 +2258,7 @@ export const TRANSLATIONS: Record<Locale, SiteDictionary> = {
           ],
         },
       ],
-      copyright: "© 2027 Jawhar Global Exhibitions Group. All rights reserved.",
+      copyright: "© 2027 JOHAR Global Exhibitions Group. All rights reserved.",
       privacy: "Privacy Notice",
       terms: "Terms of Use",
       accessibility: "Accessibility",

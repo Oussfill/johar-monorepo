@@ -41,12 +41,12 @@ export function Footer() {
               <span>+1 (555) 019-2834</span>
             </a>
             <a
-              href="mailto:desk@jawharexpo.example"
+              href="mailto:desk@joharexpo.example"
               dir="ltr"
               className="inline-flex items-center gap-2 text-ink-200 hover:text-brand-gold transition-colors"
             >
               <Mail className="h-4 w-4 text-brand-gold" />
-              <span>desk@jawharexpo.example</span>
+              <span>desk@joharexpo.example</span>
             </a>
             <a
               href="#newsletter"
