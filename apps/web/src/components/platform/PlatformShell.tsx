@@ -2,10 +2,10 @@
 
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import {
   ChevronDown,
   ExternalLink,
-  Gem,
   LogOut,
   Menu,
   PanelLeftClose,
@@ -90,9 +90,13 @@ export function PlatformShell({
             onClick={closeMobile}
             className="flex min-w-0 items-center gap-2.5"
           >
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-brand-gold-accent/30 bg-brand-gold-accent/15 text-brand-gold-accent">
-              <Gem className="h-5 w-5" />
-            </span>
+            <Image
+              src="/logo.jpeg"
+              alt="JOHAR"
+              width={36}
+              height={36}
+              className="h-9 w-9 shrink-0 rounded-xl object-cover"
+            />
             {!collapsed && (
               <span className="min-w-0">
                 <span className="block text-sm font-bold tracking-[0.22em] text-brand-gold-accent">

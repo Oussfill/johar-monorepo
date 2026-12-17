@@ -1,43 +1,22 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { useLanguage } from "@/i18n/LanguageContext";
 
 export function BrandLogo({ dark = false }: { dark?: boolean }) {
   const { t, locale } = useLanguage();
-  const strokeColor = dark ? "var(--ink-50)" : "var(--ink-900)";
-  const accentColor = "var(--brand-gold)";
 
   return (
     <div className="inline-flex items-center gap-3 select-none">
-      <svg
-        width="40"
-        height="40"
-        viewBox="0 0 40 40"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        aria-hidden="true"
-      >
-        <rect
-          x="2"
-          y="2"
-          width="36"
-          height="36"
-          rx="8"
-          stroke={strokeColor}
-          strokeWidth="2"
-        />
-        <polygon
-          points="20,7 31,15 31,25 20,33 9,25 9,15"
-          stroke={accentColor}
-          strokeWidth="2"
-          fill="none"
-        />
-        <polygon
-          points="20,13 26,20 20,27 14,20"
-          fill={accentColor}
-        />
-      </svg>
+      <Image
+        src="/logo.jpeg"
+        alt={t.brand.name}
+        width={40}
+        height={40}
+        priority
+        className="h-10 w-10 shrink-0 rounded-lg object-cover"
+      />
       <div className="flex flex-col leading-tight">
         <span
           className={`text-lg font-bold tracking-wide ${

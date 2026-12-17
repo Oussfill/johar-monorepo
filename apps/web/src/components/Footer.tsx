@@ -33,20 +33,28 @@ export function Footer() {
           </div>
           <div className="flex flex-wrap items-center gap-5 text-xs sm:text-sm">
             <a
-              href="tel:+15550192834"
+              href="tel:0657390202"
               dir="ltr"
               className="inline-flex items-center gap-2 text-ink-200 hover:text-brand-gold transition-colors"
             >
               <Phone className="h-4 w-4 text-brand-gold" />
-              <span>+1 (555) 019-2834</span>
+              <span>0657390202</span>
             </a>
             <a
-              href="mailto:desk@joharexpo.example"
+              href="tel:0563668631"
+              dir="ltr"
+              className="inline-flex items-center gap-2 text-ink-200 hover:text-brand-gold transition-colors"
+            >
+              <Phone className="h-4 w-4 text-brand-gold" />
+              <span>0563668631</span>
+            </a>
+            <a
+              href="mailto:zadmarketapp@gmail.com"
               dir="ltr"
               className="inline-flex items-center gap-2 text-ink-200 hover:text-brand-gold transition-colors"
             >
               <Mail className="h-4 w-4 text-brand-gold" />
-              <span>desk@joharexpo.example</span>
+              <span>zadmarketapp@gmail.com</span>
             </a>
             <a
               href="#newsletter"

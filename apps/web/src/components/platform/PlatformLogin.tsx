@@ -2,7 +2,8 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, Eye, EyeOff, Gem, Loader2, Lock, Mail } from "lucide-react";
+import Image from "next/image";
+import { ArrowLeft, Eye, EyeOff, Loader2, Lock, Mail } from "lucide-react";
 import type { Locale } from "@johar/shared";
 import { Button, Input, LanguageSwitcher, type LanguageOption } from "@johar/ui";
 import { useLanguage } from "@/i18n/LanguageContext";
@@ -55,9 +56,14 @@ export function PlatformLogin() {
         <aside className="relative hidden flex-col justify-between border-e border-white/8 bg-surface-dark-deep p-10 lg:flex">
           <div>
             <div className="flex items-center gap-3">
-              <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-brand-gold-accent/30 bg-brand-gold-accent/15 text-brand-gold-accent">
-                <Gem className="h-6 w-6" />
-              </span>
+              <Image
+                src="/logo.jpeg"
+                alt="JOHAR"
+                width={44}
+                height={44}
+                priority
+                className="h-11 w-11 shrink-0 rounded-2xl object-cover"
+              />
               <div>
                 <p className="text-lg font-bold tracking-[0.28em] text-brand-gold-accent">
                   JOHAR
@@ -105,9 +111,13 @@ export function PlatformLogin() {
 
           <div className="mb-7 lg:hidden">
             <div className="flex items-center gap-3">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-brand-gold-accent/30 bg-brand-gold-accent/15 text-brand-gold-accent">
-                <Gem className="h-5 w-5" />
-              </span>
+              <Image
+                src="/logo.jpeg"
+                alt="JOHAR"
+                width={40}
+                height={40}
+                className="h-10 w-10 shrink-0 rounded-xl object-cover"
+              />
               <span className="text-lg font-bold tracking-[0.25em] text-brand-gold-accent">
                 JOHAR
               </span>
